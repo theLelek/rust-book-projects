@@ -1,12 +1,19 @@
 fn main() {
     let mut s1 = String::from("hello");
-    change_string(&mut s1);
+    let s2: &str = &s1;
+    s1.push_str(", world!");
+//    println!("{s1} {s2}");
     println!("{s1}");
 }
 
-fn change_string(s: &mut String) {
-    s.push_str(" world");
+fn first_word(s: &String) -> &str {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i];
+        }
+    }
+
+    &s[..]
 }
-
-
-
